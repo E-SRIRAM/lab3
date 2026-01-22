@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy Home Page</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', sans-serif; color: white; overflow-x: hidden; }
+
+        nav.top-nav {
+            position: fixed; top: 0; width: 100%; height: 60px;
+            background: rgba(0, 0, 0, 0.8); display: flex;
+            justify-content: center; align-items: center; z-index: 1000;
+        }
+        nav.top-nav a {
+            color: #ccc; text-decoration: none; margin: 0 15px;
+            font-size: 14px; cursor: pointer; transition: 0.3s;
+        }
+        nav.top-nav a:hover, nav.top-nav a.active-link { color: white; border-bottom: 2px solid white; padding-bottom: 5px; }
+
+        .page { display: none; min-height: 100vh; width: 100%; padding-top: 60px; box-sizing: border-box; }
+        .page.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+        /* HOME PAGE WITH YOUR LOCAL IMAGE */
+        #home {
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                              url('file:///"Z:\web technology\lab3\2WC1cw.jpg"');
+            background-size: cover; 
+            background-position: center; 
+            text-align: center;
+        }
+        
+        #home h1 { font-size: 4rem; margin: 0; }
+        #home p { font-size: 1.5rem; opacity: 0.9; }
+
+        #about { background-color: #c9938f; color: white; }
+        #services { background-color: #a4b7ae; color: white; }
+        #contact { background-color: #d9d4a9; color: #333; }
+
+        .bottom-nav {
+            position: absolute; bottom: 0; width: 100%;
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            height: 120px;
+        }
+        .nav-card {
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; cursor: pointer; transition: 0.3s;
+            text-transform: capitalize; border-right: 1px solid rgba(0,0,0,0.1);
+        }
+        .card-home { background-color: #c9938f; }
+        .card-about { background-color: #a4b7ae; }
+        .card-services { background-color: #cbd1a9; }
+        .card-contact { background-color: #e2dab0; color: #333; }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <a onclick="showPage('home')" class="active-link">#home</a>
+        <a onclick="showPage('about')">About</a>
+        <a onclick="showPage('services')">Services</a>
+        <a onclick="showPage('contact')">Contact</a>
+    </nav>
+
+    <div id="home" class="page active">
+        <h1>Welcome Home</h1>
+        <p>The starting point of your journey.</p>
+        <div class="bottom-nav">
+            <div class="nav-card card-home" onclick="showPage('home')">#home</div>
+            <div class="nav-card card-about" onclick="showPage('about')">About</div>
+            <div class="nav-card card-services" onclick="showPage('services')">Services</div>
+            <div class="nav-card card-contact" onclick="showPage('contact')">Contact</div>
+        </div>
+    </div>
+
+    <div id="about" class="page"><h1>About Us</h1></div>
+    <div id="services" class="page"><h1>Services</h1></div>
+    <div id="contact" class="page"><h1>Contact</h1></div>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
